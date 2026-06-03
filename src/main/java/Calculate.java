@@ -1,7 +1,4 @@
 public class Calculate {
-    private static final float SENSOR_X = 36;
-    private static final float SENSOR_Y = 24;
-
     public static float toFOV(float sensorWidth, float sensorHeight, float displayWidth, float displayHeight, int focal) throws IllegalArgumentException
     {
         if (sensorWidth <= 0 || sensorHeight <= 0 || displayWidth <= 0 || displayHeight <= 0 || focal <= 0) {
