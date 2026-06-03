@@ -2,18 +2,18 @@ public class Calculate {
     private static final float SENSOR_X = 36;
     private static final float SENSOR_Y = 24;
 
-    public static float toFOV(float width, float height, int focal) throws IllegalArgumentException
+    public static float toFOV(float sensorWidth, float sensorHeight, float displayWidth, float displayHeight, int focal) throws IllegalArgumentException
     {
-        if (width <= 0 || height <= 0 || focal <= 0) {
+        if (sensorWidth <= 0 || sensorHeight <= 0 || displayWidth <= 0 || displayHeight <= 0 || focal <= 0) {
             throw new IllegalArgumentException("Inputs must be positive non-zero values");
         }
-        if (width / height >= SENSOR_X / SENSOR_Y) {
+        if (displayWidth / displayHeight >= sensorWidth / sensorHeight) {
             // calculate for horizontal fov
-            float hFOV = (float) (2 * Math.atan(SENSOR_X / (2 * focal)));
+            float hFOV = (float) (2 * Math.atan(sensorWidth / (2 * focal)));
             // convert to vertical fov
-            return (float) Math.toDegrees(2 * Math.atan(Math.tan(hFOV/2) * height/width));
+            return (float) Math.toDegrees(2 * Math.atan(Math.tan(hFOV/2) * displayHeight/displayWidth));
         } else {
-            return (float) Math.toDegrees(2 * Math.atan(SENSOR_Y / (2 * focal)));
+            return (float) Math.toDegrees(2 * Math.atan(sensorHeight / (2 * focal)));
         }
     }
 }

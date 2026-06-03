@@ -2,16 +2,20 @@ import javax.swing.*;
 
 public class MainWindow extends JFrame {
     private JPanel panelMain;
-    private JTextField inputWidth;
+    private JTextField inputDisplayWidth;
     private JTextField outputFOV;
-    private JLabel labelHeight;
+    private JLabel labelDisplayHeight;
     private JLabel labelFocal;
-    private JLabel labelWidth;
+    private JLabel labelDisplayWidth;
     private JLabel labelFOV;
     private JSpinner inputFocal;
     private JLabel labelError;
-    private JTextField inputHeight;
+    private JTextField inputDisplayHeight;
     private JButton buttonCalculate;
+    private JTextField inputSensorWidth;
+    private JTextField inputSensorHeight;
+    private JLabel labelSensorWidth;
+    private JLabel labelSensorHeight;
 
     public MainWindow() {
         setContentPane(panelMain);
@@ -27,10 +31,12 @@ public class MainWindow extends JFrame {
     void calculate()
     {
         try {
-            float width = Float.parseFloat(inputWidth.getText());
-            float height = Float.parseFloat(inputHeight.getText());
+            float sensorWidth = Float.parseFloat(inputSensorWidth.getText());
+            float sensorHeight = Float.parseFloat(inputSensorHeight.getText());
+            float displayWidth = Float.parseFloat(inputDisplayWidth.getText());
+            float displayHeight = Float.parseFloat(inputDisplayHeight.getText());
             int focal = (int) inputFocal.getValue();
-            float fov = Calculate.toFOV(width,height,focal);
+            float fov = Calculate.toFOV(sensorWidth,sensorHeight,displayWidth,displayHeight,focal);
             outputFOV.setText("" + fov);
             labelError.setText(" ");
         } catch (NumberFormatException e) {
