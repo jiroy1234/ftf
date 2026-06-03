@@ -22,7 +22,7 @@ public class MainWindow extends JFrame {
         setTitle("Focal to FOV");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
-        setSize(300,200);
+        setSize(300,300);
         setLocationRelativeTo(null);
         setVisible(true);
         buttonCalculate.addActionListener(actionEvent -> calculate());
