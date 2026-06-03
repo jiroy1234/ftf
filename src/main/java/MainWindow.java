@@ -40,7 +40,7 @@ public class MainWindow extends JFrame {
             outputFOV.setText("" + fov);
             labelError.setText(" ");
         } catch (NumberFormatException e) {
-            labelError.setText("Invalid width/height input");
+            labelError.setText("Invalid input");
         } catch (IllegalArgumentException e) {
             labelError.setText(e.getMessage());
         }
