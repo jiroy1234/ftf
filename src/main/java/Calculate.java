@@ -6,7 +6,7 @@ public class Calculate {
         }
         if (displayWidth / displayHeight >= sensorWidth / sensorHeight) {
             // calculate for horizontal fov
-            float hFOV = (float) (2 * Math.atan(sensorWidth / (2 * focal)));
+            double hFOV = (2 * Math.atan(sensorWidth / (2 * focal)));
             // convert to vertical fov
             return (float) Math.toDegrees(2 * Math.atan(Math.tan(hFOV/2) * displayHeight/displayWidth));
         } else {
