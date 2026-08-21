@@ -17,12 +17,16 @@ public class MainWindow extends JFrame {
     private JLabel labelSensorWidth;
     private JLabel labelSensorHeight;
 
+    private static final String title = "Focal to FOV";
+    private static final int width = 300;
+    private static final int height = 300;
+
     public MainWindow() {
         setContentPane(panelMain);
-        setTitle("Focal to FOV");
+        setTitle(title);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
-        setSize(300,300);
+        setSize(width,height);
         setLocationRelativeTo(null);
         setVisible(true);
         buttonCalculate.addActionListener(actionEvent -> calculate());
