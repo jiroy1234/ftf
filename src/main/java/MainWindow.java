@@ -8,7 +8,7 @@ public class MainWindow extends JFrame {
     private JLabel labelFocal;
     private JLabel labelDisplayWidth;
     private JLabel labelFOV;
-    private JSpinner inputFocal;
+    private JTextField inputFocal;
     private JLabel labelError;
     private JTextField inputDisplayHeight;
     private JButton buttonCalculate;
@@ -29,18 +29,23 @@ public class MainWindow extends JFrame {
         setSize(width,height);
         setLocationRelativeTo(null);
         setVisible(true);
+
         buttonCalculate.addActionListener(actionEvent -> calculate());
     }
 
     void calculate()
     {
         try {
-            float sensorWidth = Float.parseFloat(inputSensorWidth.getText());
-            float sensorHeight = Float.parseFloat(inputSensorHeight.getText());
-            float displayWidth = Float.parseFloat(inputDisplayWidth.getText());
-            float displayHeight = Float.parseFloat(inputDisplayHeight.getText());
-            int focal = (int) inputFocal.getValue();
-            float fov = Calculate.toFOV(sensorWidth,sensorHeight,displayWidth,displayHeight,focal);
+            Input input = new Input(
+                Double.parseDouble(inputSensorWidth.getText()),
+                Double.parseDouble(inputSensorHeight.getText()),
+                Double.parseDouble(inputDisplayWidth.getText()),
+                Double.parseDouble(inputDisplayHeight.getText()),
+                Double.parseDouble(inputFocal.getText())
+            );
+
+            float fov = (float) input.calculateFov(); /* cast to float bc output suck */
+
             outputFOV.setText("" + fov);
             labelError.setText(" ");
         } catch (NumberFormatException e) {
